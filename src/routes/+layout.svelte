@@ -598,7 +598,7 @@
 
           <!-- Site logo -->
           <Button href="/racepicks" color="primary">
-            <span class="text-xl font-bold">Formula 11</span>
+            <span class="text-xl font-bold">Formula 12</span>
           </Button>
         </div>
       </svelte:fragment>

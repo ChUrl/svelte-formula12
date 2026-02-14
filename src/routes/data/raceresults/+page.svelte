@@ -91,7 +91,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Race Results</title>
+  <title>Formula 12 - Race Results</title>
 </svelte:head>
 
 <div class="pb-2">

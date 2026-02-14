@@ -1,5 +1,5 @@
 rec {
-  description = "Formula11";
+  description = "Formula12";
 
   inputs = {
     nixpkgs.url = "nixpkgs"; # Use nixpkgs from system registry

@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Rules</title>
+  <title>Formula 12 - Rules</title>
 </svelte:head>
 
 <div class="grid grid-cols-1 gap-2 xl:grid-cols-4">

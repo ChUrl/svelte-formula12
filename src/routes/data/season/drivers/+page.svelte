@@ -72,7 +72,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Drivers</title>
+  <title>Formula 12 - Drivers</title>
 </svelte:head>
 
 <div class="flex gap-2 pb-2">

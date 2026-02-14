@@ -78,7 +78,7 @@
 
   let wdcwinner_select_value: string = $state("INVALID");
   let wccwinner_select_value: string = $state("INVALID");
-  let doohan_starts: string = $state("INVALID");
+  let liveries: string = $state("INVALID");
 
   let overtakes_input: string = $state("");
   let overtakes_chips: string[] = $state([]);
@@ -99,7 +99,7 @@
 
     wdcwinner_select_value = result.wdcwinner;
     wccwinner_select_value = result.wccwinner;
-    doohan_starts = result.doohanstarts.toString();
+    liveries = result.liveries;
   });
 
   // Set the teamwinners/podiums states once the drivers are loaded
@@ -249,7 +249,7 @@
     if (disabled || !drivers) return;
 
     // Can only select 10 drivers
-    if (teamwinners_chips.length >= 10) return;
+    if (teamwinners_chips.length >= 11) return;
 
     // Can only select a driver once
     if (teamwinners_chips.includes(event.detail.value)) return;
@@ -313,18 +313,11 @@
         toastStore.trigger(get_error_toast("Please select a driver for most DNFs!"));
         return;
       }
-      if (
-        !doohan_starts ||
-        doohan_starts === "" ||
-        parseInt(doohan_starts) <= 0 ||
-        parseInt(doohan_starts) > 24
-      ) {
-        toastStore.trigger(
-          get_error_toast("Please enter between 0 and 24 starts for Jack Doohan!"),
-        );
+      if (!liveries || liveries === "") {
+        toastStore.trigger(get_error_toast("Please select a team for most liveries!"));
         return;
       }
-      if (!teamwinners_ids || teamwinners_ids.length !== 10) {
+      if (!teamwinners_ids || teamwinners_ids.length !== 11) {
         toastStore.trigger(get_error_toast("Please select a winner for each team!"));
         return;
       }
@@ -342,7 +335,7 @@
         wccwinner: wccwinner_select_value,
         mostovertakes: overtakes_ids,
         mostdnfs: dnfs_ids,
-        doohanstarts: doohan_starts,
+        liveries: liveries,
         teamwinners: teamwinners_ids,
         podiums: podiums_ids,
       };
@@ -369,7 +362,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Season Pick Results</title>
+  <title>Formula 12 - Season Pick Results</title>
 </svelte:head>
 
 <div class="pb-2">
@@ -445,32 +438,31 @@
     </Card>
   </div>
 
-  <!-- Doohan Starts -->
+  <!-- Liveries -->
   <div class="mt-2">
     <Card
-      imgsrc={get_by_value<Driver>(drivers, "code", "DOO")?.headshot_url ??
-        get_driver_headshot_template(graphics)}
-      imgid="doohan_headshot"
+      imgsrc={get_by_value<Team>(teams, "id", liveries)?.banner_url ??
+        get_team_banner_template(graphics)}
+      imgid="liveries_banner"
       width="w-full h-32"
-      imgwidth={DRIVER_HEADSHOT_WIDTH}
-      imgheight={DRIVER_HEADSHOT_HEIGHT}
+      imgwidth={TEAM_BANNER_WIDTH}
+      imgheight={TEAM_BANNER_HEIGHT}
       imgleft={true}
       imgshadow={false}
-      extraimgclass="mt-[20px]"
+      extraimgclass="mt-[16px] rounded-r-md"
       extraclass="w-full"
     >
-      <h1 class="mb-2 text-lg font-bold">How often did JACK DOOHAN start?</h1>
-      <Input
-        bind:value={doohan_starts}
-        placeholder="JACK DOOHAN"
-        type="number"
-        required
-        min="0"
-        max="24"
+      <h1 class="mb-2 text-lg font-bold">Which constructor had the most liveries this season?</h1>
+      <Dropdown
+        bind:value={liveries}
+        options={team_dropdown_options(teams)}
         {labelwidth}
+        {disabled}
+        class="w-full"
+        required
       >
-        Doohan Starts
-      </Input>
+        Most Liveries
+      </Dropdown>
     </Card>
   </div>
 

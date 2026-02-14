@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Official Team Standings</title>
+  <title>Formula 12 - Official Team Standings</title>
 </svelte:head>
 
 {#await data.scraped_teamstandings then standings}

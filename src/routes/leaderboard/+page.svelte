@@ -62,7 +62,7 @@
       p.dnfs_points +
       p.teamwinner_points +
       p.podium_points +
-      p.doohan_points
+      p.liveries_points
     );
   };
 
@@ -148,7 +148,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Leaderboard</title>
+  <title>Formula 12 - Leaderboard</title>
 </svelte:head>
 
 <div class="card w-full bg-surface-100 p-2 shadow">

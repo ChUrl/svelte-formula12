@@ -63,7 +63,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Substitutions</title>
+  <title>Formula 12 - Substitutions</title>
 </svelte:head>
 
 <div class="pb-2">

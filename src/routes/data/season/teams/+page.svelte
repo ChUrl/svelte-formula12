@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Teams</title>
+  <title>Formula 12 - Teams</title>
 </svelte:head>
 
 <div class="pb-2">

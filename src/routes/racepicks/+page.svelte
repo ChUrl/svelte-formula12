@@ -65,7 +65,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Race Picks</title>
+  <title>Formula 12 - Race Picks</title>
 </svelte:head>
 
 <!-- Only show the userguess if signed in and we have a next race -->

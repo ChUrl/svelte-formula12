@@ -40,7 +40,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Users</title>
+  <title>Formula 12 - Users</title>
 </svelte:head>
 
 <Table

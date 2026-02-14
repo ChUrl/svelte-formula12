@@ -88,7 +88,7 @@ export interface SeasonPick {
   wccwinner: string;
   mostovertakes: string;
   mostdnfs: string;
-  doohanstarts: number;
+  liveries: string;
   teamwinners: string[];
   podiums: string[];
   expand: {
@@ -116,7 +116,7 @@ export interface SeasonPickResult {
   wccwinner: string;
   mostovertakes: string[];
   mostdnfs: string[];
-  doohanstarts: number;
+  liveries: string;
   teamwinners: string[];
   podiums: string[];
 }
@@ -175,7 +175,7 @@ export interface SeasonPickPoints {
   hottake_points: number;
   wdc_points: number;
   wcc_points: number;
-  doohan_points: number;
+  liveries_points: number;
   overtakes_points: number;
   dnfs_points: number;
   teamwinner_points: number;

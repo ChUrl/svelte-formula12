@@ -91,7 +91,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Statistics</title>
+  <title>Formula 12 - Statistics</title>
 </svelte:head>
 
 <div class="card w-full bg-surface-100 p-2 shadow">

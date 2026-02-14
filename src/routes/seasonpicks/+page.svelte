@@ -56,21 +56,6 @@
     }
   });
 
-  let correct_doohanstarts: number | undefined = $state(undefined);
-  Promise.all([data.seasonpickresults, data.seasonpicks]).then(
-    ([results, picks]: [SeasonPickResult[], SeasonPick[]]) => {
-      if (results.length === 1) {
-        let result = results[0];
-
-        correct_doohanstarts = Math.min(
-          ...picks.map((pick: SeasonPick) => {
-            return Math.abs(pick.doohanstarts - result.doohanstarts);
-          }),
-        );
-      }
-    },
-  );
-
   // Users that have already picked the season
   let pickedusers: Promise<SeasonPickedUser[]> = $derived.by(async () =>
     (await data.seasonpickedusers).filter(
@@ -87,7 +72,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Season Picks</title>
+  <title>Formula 12 - Season Picks</title>
 </svelte:head>
 
 <!-- Await this here so the accordion doesn't lag when opening -->
@@ -125,14 +110,19 @@
               <span class="text-sm">{data.seasonpick?.hottake}</span>
             </div>
 
-            <!-- Doohanstarts -->
-            <div class="card w-full min-w-40 p-2 lg:max-w-40">
-              <h1 class="mb-2 text-nowrap font-bold">Doohan Starts:</h1>
-              {#if data.seasonpick}
-                <span class="text-sm">
-                  Jack Doohan startet {data.seasonpick?.doohanstarts} mal.
-                </span>
-              {/if}
+            <!-- Liveries -->
+            <div class="card w-full min-w-40 p-2 pb-0 lg:max-w-40">
+              <h1 class="mb-2 text-nowrap font-bold">Most Liveries:</h1>
+              <LazyImage
+                src={get_by_value(teams, "id", data.seasonpick?.liveries ?? "")?.banner_url ??
+                  get_team_banner_template(data.graphics)}
+                imgwidth={TEAM_BANNER_WIDTH}
+                imgheight={TEAM_BANNER_HEIGHT}
+                containerstyle="height: 80px; margin: auto;"
+                imgclass="bg-transparent cursor-pointer rounded-md"
+                hoverzoom
+                onclick={seasonpick_handler}
+              />
             </div>
 
             <!-- WDC -->
@@ -359,14 +349,16 @@
             <span class="block rotate-90 text-nowrap text-xs font-bold lg:hidden">DNFs</span>
           </div>
 
-          <!-- Doohan Starts -->
+          <!-- Liveries -->
           <div class="card mt-1 flex h-20 w-7 flex-col !rounded-r-none bg-surface-400 p-2 lg:w-36">
-            <span class="hidden text-nowrap text-sm font-bold lg:block">Doohan Starts</span>
-            <span class="block rotate-90 text-nowrap text-xs font-bold lg:hidden">Doohan</span>
+            <span class="hidden text-nowrap text-sm font-bold lg:block">Most Liveries</span>
+            <span class="block rotate-90 text-nowrap text-xs font-bold lg:hidden">Liveries</span>
           </div>
 
           <!-- Teamwinners -->
-          <div class="card mt-1 flex h-64 w-7 flex-col !rounded-r-none bg-surface-400 p-2 lg:w-36">
+          <div
+            class="card mt-1 flex h-[278px] w-7 flex-col !rounded-r-none bg-surface-400 p-2 lg:w-36"
+          >
             <span class="hidden text-nowrap text-sm font-bold lg:block"
               >Team-Battle<br />Winners</span
             >
@@ -374,7 +366,9 @@
           </div>
 
           <!-- Podiums -->
-          <div class="card mt-1 flex h-64 w-7 flex-col !rounded-r-none bg-surface-400 p-2 lg:w-36">
+          <div
+            class="card mt-1 flex h-[278px] w-7 flex-col !rounded-r-none bg-surface-400 p-2 lg:w-36"
+          >
             <span class="hidden text-nowrap text-sm font-bold lg:block">Podiums</span>
             <span class="block rotate-90 text-nowrap text-xs font-bold lg:hidden">Podiums</span>
           </div>
@@ -395,6 +389,7 @@
           {@const mostovertakes = pick
             ? get_by_value(drivers, "id", pick.mostovertakes)
             : undefined}
+          {@const liveries = pick ? get_by_value(teams, "id", pick.liveries) : undefined}
           {@const mostdnfs = pick ? get_by_value(drivers, "id", pick.mostdnfs) : undefined}
           {@const drivers_startedactive = drivers
             .filter((driver: Driver) => driver.started_active)
@@ -507,24 +502,30 @@
                 </div>
               </div>
 
-              <!-- Doohan Starts -->
+              <!-- Liveries -->
               <div
-                class="mt-1 h-20 w-full border bg-surface-200 p-1 px-1 py-2 leading-3 lg:px-2 {Math.abs(
-                  (seasonpickresult?.doohanstarts ?? 0) - pick?.doohanstarts,
-                ) === correct_doohanstarts
+                class="mt-1 h-20 w-full border bg-surface-200 p-1 px-1 py-2 leading-3 lg:px-2 {seasonpickresult?.liveries ===
+                liveries?.id
                   ? '!bg-tertiary-500'
                   : seasonpickresult
                     ? '!bg-primary-500'
                     : ''}"
               >
-                <div class="mx-auto w-fit text-xs lg:text-sm">
-                  Jack Doohan startet <span class="font-bold">{pick?.doohanstarts ?? "?"}</span> mal.
+                <div class="mx-auto w-fit">
+                  <LazyImage
+                    src={liveries?.banner_url ?? get_team_banner_template(data.graphics)}
+                    imgwidth={TEAM_BANNER_WIDTH}
+                    imgheight={TEAM_BANNER_HEIGHT}
+                    containerstyle="height: 62px;"
+                    imgclass="bg-surface-400 rounded-md"
+                    tooltip={liveries?.name}
+                  />
                 </div>
               </div>
 
               <!-- Teamwinners -->
               <div
-                class="mt-1 h-64 w-full overflow-y-scroll border bg-surface-200 p-1 px-1 py-2 leading-3 lg:px-2"
+                class="mt-1 h-[278px] w-full overflow-y-scroll border bg-surface-200 p-1 px-1 py-2 leading-3 lg:px-2"
               >
                 {#if pick && pick.teamwinners}
                   <div class="grid grid-cols-2 gap-1">
@@ -562,7 +563,7 @@
               <!-- Podiums -->
               <!-- TODO: Replace all style tags throughout the page with custom classes like height here -->
               <div
-                class="mt-1 h-64 w-full overflow-y-scroll border bg-surface-200 p-1 px-1 py-2 leading-3 shadow lg:px-2"
+                class="mt-1 h-[278px] w-full overflow-y-scroll border bg-surface-200 p-1 px-1 py-2 leading-3 shadow lg:px-2"
               >
                 {#if pick && pick.podiums}
                   <div class="grid grid-cols-2 gap-1">

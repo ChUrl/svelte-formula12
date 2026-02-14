@@ -37,7 +37,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Official Starting Grids</title>
+  <title>Formula 12 - Official Starting Grids</title>
 </svelte:head>
 
 {#await data.scraped_startinggrids then grids}

@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>Formula 11 - Official Race Results</title>
+  <title>Formula 12 - Official Race Results</title>
 </svelte:head>
 
 {#await data.scraped_raceresults then results}
