@@ -59,11 +59,13 @@
       valuefun: async (value: string): Promise<string> => {
         if (value.length === 0 || value === "") return "";
 
+
         const pxxs_array: string[] = value.toString().split(",");
+        const offset: number = 7 - pxxs_array.length;
         const pxxs_codes: string[] = await Promise.all(
           pxxs_array.map(
             async (id: string, index: number) =>
-              `<span class='w-10 badge mr-2 text-center' style='background: ${PXX_COLORS[index]};'>${get_by_value(await data.drivers, "id", id)?.code ?? "Invalid"}</span>`,
+              `<span class='w-10 badge mr-2 text-center' style='background: ${PXX_COLORS[index + offset]};'>${get_by_value(await data.drivers, "id", id)?.code ?? "Invalid"}</span>`,
           ),
         );
 

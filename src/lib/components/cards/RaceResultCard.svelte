@@ -66,11 +66,24 @@
     return raceresults.map((raceresult: RaceResult) => raceresult.race);
   });
 
-  let pxxs_placeholder: string = $derived(
-    currentrace
-      ? `Select P${(currentrace.pxx ?? -10) - 3} to P${(currentrace.pxx ?? -10) + 3}...`
-      : `Select race first...`,
-  );
+  let pxxs_placeholder: string = $derived.by(() => {
+    if (!currentrace) {
+      return "Select race first...";
+    }
+
+    let start = Math.max(1, (currentrace.pxx ?? -10) - 3);
+    let end = start + 6;
+
+    if (currentrace.pxx === 1) {
+      end = start + 3;
+    } else if (currentrace.pxx === 2) {
+      end = start + 4;
+    } else if (currentrace.pxx === 3) {
+      end = start + 5;
+    }
+
+    return `Select P${start} to P${end}...`;
+  });
 
   let pxxs_input: string = $state("");
   let pxxs_chips: string[] = $state([]);
@@ -133,7 +146,7 @@
   const on_pxxs_chip_select = (event: CustomEvent<AutocompleteOption<string>>): void => {
     if (disabled || !drivers) return;
 
-    // Can only select 7 drivers
+    // Can only select 7 drivers or less
     if (pxxs_chips.length >= 7) return;
 
     // Can only select a driver once
