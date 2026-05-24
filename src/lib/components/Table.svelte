@@ -40,7 +40,7 @@
             {#each columns as col}
               {#if col.valuefun}
                 <td class="!align-middle">
-                  {#await col.valuefun(row[col.data_value_name]) then value}{@html value}{/await}
+                  {#await col.valuefun(row[col.data_value_name], row) then value}{@html value}{/await}
                 </td>
               {:else}
                 <td class="!align-middle">{row[col.data_value_name]}</td>

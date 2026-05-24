@@ -66,22 +66,19 @@
     return raceresults.map((raceresult: RaceResult) => raceresult.race);
   });
 
+  const MAX_GRID_POSITION = 22;
+
+  let max_pxxs_count: number = $derived.by(() => {
+    if (!currentrace) return 7;
+    const pxx = currentrace.pxx ?? 4;
+    return Math.min(pxx + 3, MAX_GRID_POSITION) - Math.max(1, pxx - 3) + 1;
+  });
+
   let pxxs_placeholder: string = $derived.by(() => {
-    if (!currentrace) {
-      return "Select race first...";
-    }
-
-    let start = Math.max(1, (currentrace.pxx ?? -10) - 3);
-    let end = start + 6;
-
-    if (currentrace.pxx === 1) {
-      end = start + 3;
-    } else if (currentrace.pxx === 2) {
-      end = start + 4;
-    } else if (currentrace.pxx === 3) {
-      end = start + 5;
-    }
-
+    if (!currentrace) return "Select race first...";
+    const pxx = currentrace.pxx ?? -10;
+    const start = Math.max(1, pxx - 3);
+    const end = Math.min(pxx + 3, MAX_GRID_POSITION);
     return `Select P${start} to P${end}...`;
   });
 
@@ -146,8 +143,7 @@
   const on_pxxs_chip_select = (event: CustomEvent<AutocompleteOption<string>>): void => {
     if (disabled || !drivers) return;
 
-    // Can only select 7 drivers or less
-    if (pxxs_chips.length >= 7) return;
+    if (pxxs_chips.length >= max_pxxs_count) return;
 
     // Can only select a driver once
     if (pxxs_chips.includes(event.detail.value)) return;

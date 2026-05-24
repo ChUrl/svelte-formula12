@@ -217,7 +217,7 @@
       placeholder="The place to guess"
       type="number"
       min={1}
-      max={20}
+      max={22}
       {labelwidth}
       {disabled}
       {required}

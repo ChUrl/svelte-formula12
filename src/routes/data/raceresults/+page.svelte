@@ -56,12 +56,13 @@
     {
       data_value_name: "pxxs",
       label: "Standing",
-      valuefun: async (value: string): Promise<string> => {
+      valuefun: async (value: string, row?: any): Promise<string> => {
         if (value.length === 0 || value === "") return "";
 
-
+        const race = get_by_value(await data.races, "id", row?.race);
+        const pxx: number = race?.pxx ?? 4;
         const pxxs_array: string[] = value.toString().split(",");
-        const offset: number = 7 - pxxs_array.length;
+        const offset: number = Math.max(0, 4 - pxx);
         const pxxs_codes: string[] = await Promise.all(
           pxxs_array.map(
             async (id: string, index: number) =>
